@@ -9,7 +9,7 @@ export const articles: ArticleSeed[] = [
     category: "Study Guides",
     authorName: "TOPICALLY Editorial Team",
     coverUrl: "/images/anatomy.webp",
-    coverAlt: "Veterinary anatomy study imagery",
+    coverAlt: "A mounted bovine skeleton displayed in profile against a black background in a veterinary anatomy museum.",
     metaDescription:
       "A study guide on approaching veterinary anatomy through terminology, planes, diagrams, systematic and regional reading, and species comparison.",
     body: `## Begin with the language of anatomy
@@ -56,7 +56,7 @@ Anatomy rewards repeated contact. Short, frequent revision of diagrams is more e
     category: "Study Guides",
     authorName: "TOPICALLY Editorial Team",
     coverUrl: "/images/genetics.webp",
-    coverAlt: "Animal genetics and breeding study imagery",
+    coverAlt: "A reddish-brown Gir cow with a pronounced hump, long pendulous ears, and curved horns standing in profile on dry straw in an open farmyard.",
     metaDescription:
       "A study guide explaining the Hardy-Weinberg principle with allele frequencies, genotype frequencies and a worked numerical example.",
     body: `## What the principle states
@@ -101,7 +101,7 @@ Hardy-Weinberg calculations help estimate how common an allele or a carrier geno
     category: "Study Guides",
     authorName: "TOPICALLY Editorial Team",
     coverUrl: "/images/icar.webp",
-    coverAlt: "Veterinary entrance examination study imagery",
+    coverAlt: "Three students studying at a long library table, taking notes among open books with wooden bookshelves behind them.",
     metaDescription:
       "A study guide on planning revision for a veterinary entrance examination using the official syllabus, active recall, previous-year questions and mocks.",
     body: `## Start from the official notification

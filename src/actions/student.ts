@@ -42,7 +42,7 @@ export const studentActions: Record<string, Action> = {
   }),
   "lesson.progress": action("user", z.object({ lessonId: id, position: z.number().int().min(0).max(86400).optional(), completed: z.boolean().optional() }), async (i, { user }) => {
     await saveProgress(user, i.lessonId, i);
-    return { ok: true };
+    return i.completed === undefined ? { ok: true } : { ok: true, message: i.completed ? "Lesson marked complete." : "Lesson marked incomplete." };
   }),
   "test.start": action("user", z.object({ testId: id }), async (i, { user }) => {
     await rateLimit(`test:${user.id}`, 30, 600);

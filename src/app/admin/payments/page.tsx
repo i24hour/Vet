@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Empty, PageHeader, Status } from "@/components/ui";
 import { FilterBar, FilterField, FilterSelect, Pager, TableCard } from "@/components/admin/ui";
 import { db } from "@/lib/db";
+import { isUuid } from "@/lib/access";
 import { dateTime, money } from "@/lib/format";
 import { requireStaff } from "@/lib/session";
 import { like, pageOf, pagesFor, qs, sp, type Search } from "@/lib/admin/query";
@@ -19,7 +20,10 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   if (q) { params.push(like(q)); where.push(`(u.full_name ilike $${params.length} escape '\\' or u.email ilike $${params.length} escape '\\' or o.gateway_payment_id ilike $${params.length} escape '\\' or o.receipt_no ilike $${params.length} escape '\\')`); }
   if (status) { params.push(status); where.push(`o.status = $${params.length}`); }
   if (refund) { params.push(refund); where.push(`o.refund_status = $${params.length}`); }
-  if (course) { params.push(course); where.push(`o.course_id = $${params.length}`); }
+  if (course) {
+    if (isUuid(course)) { params.push(course); where.push(`o.course_id = $${params.length}`); }
+    else where.push("false");
+  }
   const clause = where.join(" and ");
   const total = (await db.one<{ n: number }>(`select count(*)::int as n from orders o join users u on u.id = o.user_id where ${clause}`, params))?.n ?? 0;
   params.push(size, offset);

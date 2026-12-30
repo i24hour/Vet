@@ -1,14 +1,14 @@
 import { ActionForm, Checkbox, Field, TextArea } from "@/components/form";
 import { PageHeader } from "@/components/ui";
 import { FormSection } from "@/components/admin/ui";
-import { integrations } from "@/lib/config";
+import { INTEGRATION_LABELS, integrations } from "@/lib/config";
 import { getSettings } from "@/lib/settings";
 import { requireStaff } from "@/lib/session";
 
 export default async function SettingsPage() {
   await requireStaff("settings");
   const s = await getSettings();
-  const status = (Object.entries(integrations) as [string, () => boolean][]).map(([name, ready]) => ({ name, ready: ready() }));
+  const status = (Object.entries(integrations) as [keyof typeof integrations, () => boolean][]).map(([name, ready]) => ({ name: INTEGRATION_LABELS[name], ready: ready() }));
 
   return (
     <>
@@ -66,7 +66,7 @@ export default async function SettingsPage() {
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {status.map((i) => (
             <li key={i.name} className="flex items-center justify-between rounded-md border border-line px-3 py-2 text-sm">
-              <span className="capitalize">{i.name.replace(/([A-Z])/g, " $1")}</span>
+              <span>{i.name}</span>
               <span className={i.ready ? "text-emerald-700" : "text-amber-700"}>{i.ready ? "Configured" : "Not configured"}</span>
             </li>
           ))}

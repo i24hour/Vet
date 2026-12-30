@@ -1,11 +1,11 @@
 [
   {
     "file": "/images/hero.webp",
-    "alt": "A reddish-brown Gir cow with a pronounced hump, long pendulous ears, and curved horns standing in profile on dry straw in an open farmyard.",
-    "title": "Gir 02",
+    "alt": "A Gir bull with a reddish-brown coat, large hump, and outward-curving horns standing facing the camera in a dry farmyard.",
+    "title": "Gir 01",
     "author": "Pavanaja",
     "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gir_02.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Gir_01.JPG"
   },
   {
     "file": "/images/anatomy.webp",
@@ -25,11 +25,11 @@
   },
   {
     "file": "/images/nutrition.webp",
-    "alt": "Pandharpuri cattle with long curved horns standing in a line under green shade cloth at a fodder camp, with chopped green fodder on the ground.",
-    "title": "Pandharpuri Breed Cattle at Government Fodder Camp in Osmanabad District",
-    "author": "Sanket Oswal",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pandharpuri_Breed_Cattle_at_Government_Fodder_Camp_in_Osmanabad_District.jpg"
+    "alt": "Dairy cows eating fodder at a feeding barrier",
+    "title": "Cows eating hay",
+    "author": "rawpixel",
+    "license": "CC0 1.0",
+    "source": "https://www.rawpixel.com/image/5901561/photo-image-background-public-domain-nature"
   },
   {
     "file": "/images/livestock.webp",
@@ -41,11 +41,11 @@
   },
   {
     "file": "/images/genetics.webp",
-    "alt": "A Gir bull with a reddish-brown coat, large hump, and outward-curving horns standing facing the camera in a dry farmyard.",
-    "title": "Gir 01",
+    "alt": "A reddish-brown Gir cow with a pronounced hump, long pendulous ears, and curved horns standing in profile on dry straw in an open farmyard.",
+    "title": "Gir 02",
     "author": "Pavanaja",
     "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Gir_01.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Gir_02.JPG"
   },
   {
     "file": "/images/extension.webp",
@@ -65,11 +65,11 @@
   },
   {
     "file": "/images/upsc.webp",
-    "alt": "Students studying in a wood-panelled library, one writing notes on a sofa and another working at a desk piled with books.",
-    "title": "People in the Library",
-    "author": "Tima Miroshnichenko",
-    "license": "Pexels License",
-    "source": "https://www.pexels.com/photo/people-in-the-library-9572376/"
+    "alt": "An open textbook on a study desk",
+    "title": "Book Reading",
+    "author": "Freestocks.org",
+    "license": "CC0 1.0",
+    "source": "https://stocksnap.io/photo/book-reading-J8Y2RBV4WF"
   },
   {
     "file": "/images/about.webp",

@@ -19,7 +19,7 @@ export const password = z
 export const id = z.uuid("Invalid identifier");
 export const optionalId = z.union([z.uuid(), z.literal(""), z.null()]).optional().transform((v) => v || null);
 
-export const bool = z.union([z.boolean(), z.string(), z.undefined(), z.null()]).transform((v) => v === true || v === "on" || v === "true" || v === "1");
+export const bool = z.union([z.boolean(), z.string(), z.null()]).optional().transform((v) => v === true || v === "on" || v === "true" || v === "1");
 
 export const num = (min = 0, max = 1_000_000, name = "Value") =>
   z.union([z.number(), z.string()]).transform((v) => (v === "" ? NaN : Number(v))).pipe(z.number({ error: `${name} must be a number` }).min(min, `${name} must be at least ${min}`).max(max, `${name} is too large`));

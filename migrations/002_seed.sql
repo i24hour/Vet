@@ -14,7 +14,7 @@ insert into courses (
 Species comparison is included throughout, because cattle, buffalo, sheep, goats, horses, pigs, dogs and poultry share a body plan yet differ in clinically important ways. Diagrams and examination-oriented topics are used to connect named structures with their position, relations and function.',
   'Subject Course', 'Veterinary Anatomy', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for university anatomy papers, and graduates who need a structured revision of gross anatomy.',
-  '/images/anatomy.webp', 'Veterinary anatomy study imagery',
+  '/images/anatomy.webp', 'A mounted bovine skeleton displayed in profile against a black background in a veterinary anatomy museum.',
   89900, false, true, 180,
   'published', true, 1,
   'Use standard anatomical terminology and describe the principal body planes.
@@ -147,7 +147,7 @@ insert into courses (
 Ruminant digestion, nervous and muscle physiology, endocrine control, reproduction, special senses and thermoregulation are treated as related mechanisms rather than isolated lists. Clinical correlations are used where they follow directly from the physiology, so that examination answers can link a mechanism to a sign or a laboratory finding.',
   'Subject Course', 'Veterinary Physiology', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for university physiology papers, and graduates revising mechanisms for later clinical subjects.',
-  '/images/physiology.webp', 'Veterinary physiology study imagery',
+  '/images/physiology.webp', 'A laboratory worker in a white coat looking through the eyepieces of a compound microscope.',
   79900, false, true, 180,
   'published', true, 2,
   'Describe cell function, body-fluid compartments and the composition of blood.
@@ -281,7 +281,7 @@ insert into courses (
 Digestive physiology, especially ruminant nutrition, leads into feed evaluation, nutrient requirements, ration formulation and balanced ration preparation. Nutritional disorders and the nutrition of cattle, buffalo, sheep, goats and poultry are included, together with numerical problems of the kind commonly set in university papers.',
   'Subject Course', 'Animal Nutrition', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for university nutrition papers, and learners who need a clear path from feed composition to ration formulation.',
-  '/images/nutrition.webp', 'Animal nutrition study imagery',
+  '/images/nutrition.webp', 'Dairy cows eating fodder at a feeding barrier',
   79900, false, true, 180,
   'published', true, 3,
   'Define nutritional terms and outline the biochemistry of the major nutrients.
@@ -408,7 +408,7 @@ insert into courses (
 Housing, feeding and watering, breeding and reproductive management, care of young stock, hatchery work, farm economics, record keeping and animal welfare form the practical core of the syllabus. The emphasis is on standard management principles that can be applied on organised farms and explained in university examinations.',
   'Subject Course', 'Livestock Production and Management', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for livestock production papers, and learners seeking a structured overview of farm animal management.',
-  '/images/livestock.webp', 'Livestock production and management study imagery',
+  '/images/livestock.webp', 'A row of Sahiwal cows resting in a concrete dairy shed, with the nearest cow lying in the foreground.',
   59900, false, true, 180,
   'published', false, 4,
   'Explain the importance of livestock in agriculture and the broad pattern of livestock production.
@@ -543,7 +543,7 @@ insert into courses (
 Genetic parameters, heritability, repeatability, selection methods, inbreeding, crossbreeding and quantitative genetics are treated with the numerical reasoning expected in university papers. Biotechnology is introduced only to the extent that it supports animal breeding, such as the use of molecular information alongside conventional selection.',
   'Subject Course', 'Animal Genetics and Breeding', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for genetics and breeding papers, and learners who need both Mendelian principles and livestock improvement methods.',
-  '/images/genetics.webp', 'Animal genetics and breeding study imagery',
+  '/images/genetics.webp', 'A reddish-brown Gir cow with a pronounced hump, long pendulous ears, and curved horns standing in profile on dry straw in an open farmyard.',
   59900, false, true, 180,
   'published', true, 5,
   'Explain cell division and the Mendelian, chromosomal and molecular basis of inheritance.
@@ -678,7 +678,7 @@ insert into courses (
 Communication methods, programme planning, adoption and diffusion of innovations, livestock extension services and participatory approaches are covered in examination-oriented language. The later topics consider extension organisations, the role of veterinary professionals, and livestock-based livelihood and entrepreneurship activities.',
   'Subject Course', 'Veterinary Extension Education', 'BVSc & AH University Exams',
   'English', 'BVSc & AH students preparing for extension education papers, and learners interested in livestock advisory work and rural programmes.',
-  '/images/extension.webp', 'Veterinary extension education study imagery',
+  '/images/extension.webp', 'A woman dairy farmer in a red sari standing beside a buffalo and calf with a young child in a rural Indian courtyard.',
   49900, false, true, 180,
   'published', false, 6,
   'Define veterinary extension education and state its principles and philosophy.
@@ -809,7 +809,7 @@ insert into courses (
 Recorded lectures, topic-wise tests, previous-year question practice, mock examinations and short notes are planned so that preparation can follow a single syllabus outline. The listed syllabus areas are proposed for structured study and should be checked against the latest official notification before relying on them as the complete examination syllabus.',
   'Exam Preparation', 'Animal Science', 'ICAR AIEEA PG',
   'English & Hindi', 'BVSc & AH graduates and other eligible candidates preparing for the ICAR AIEEA postgraduate examination in Animal Science.',
-  '/images/icar.webp', 'ICAR postgraduate animal science examination study imagery',
+  '/images/icar.webp', 'Three students studying at a long library table, taking notes among open books with wooden bookshelves behind them.',
   149900, false, false, 365,
   'published', true, 7,
   'Revise the principal animal science subjects commonly required for ICAR postgraduate entrance preparation.
@@ -866,7 +866,7 @@ insert into courses (
 Recorded lectures, notes, diagrams, previous-year analysis, answer-writing practice, topic-wise questions and mock tests are planned around that two-paper structure. The syllabus areas are proposed for organised study and should be verified against the latest official UPSC notification.',
   'Exam Preparation', 'Animal Husbandry & Veterinary Science', 'UPSC Civil Services',
   'English & Hindi', 'UPSC Civil Services aspirants preparing Animal Husbandry and Veterinary Science as an optional subject.',
-  '/images/upsc.webp', 'UPSC animal husbandry and veterinary science optional study imagery',
+  '/images/upsc.webp', 'An open textbook on a study desk',
   699900, false, false, 365,
   'published', true, 8,
   'Organise optional-subject preparation according to the two-paper structure of the UPSC syllabus.
@@ -1338,7 +1338,7 @@ A small set of diagrams that you can reproduce is more useful than a folder you 
 University papers commonly ask for definitions, labelled diagrams, relations of organs, and comparative notes. Practise writing a diagram with a title, labels and a brief legend. For a descriptive question, use a consistent order: location, parts, relations, and species differences where relevant.
 
 Anatomy rewards repeated contact. Short, frequent revision of diagrams is more effective than reading the whole syllabus once just before the paper. Knowing where a structure lies is the first step towards understanding what it does.', 'Study Guides', 'TOPICALLY Editorial Team',
-  '/images/anatomy.webp', 'Veterinary anatomy study imagery', 'A study guide on approaching veterinary anatomy through terminology, planes, diagrams, systematic and regional reading, and species comparison.',
+  '/images/anatomy.webp', 'A mounted bovine skeleton displayed in profile against a black background in a veterinary anatomy museum.', 'A study guide on approaching veterinary anatomy through terminology, planes, diagrams, systematic and regional reading, and species comparison.',
   true, timestamptz '2026-01-15 00:00:00+00'
 );
 insert into articles (
@@ -1378,7 +1378,7 @@ If **a** is completely recessive, only **aa** can be counted directly. Under Har
 ## Why breeders still use it
 
 Hardy-Weinberg calculations help estimate how common an allele or a carrier genotype may be. They do not replace pedigree records or selection. Selection, non-random mating and small population size change frequencies. Learn the algebra first, then ask which assumption fails in the population you are studying.', 'Study Guides', 'TOPICALLY Editorial Team',
-  '/images/genetics.webp', 'Animal genetics and breeding study imagery', 'A study guide explaining the Hardy-Weinberg principle with allele frequencies, genotype frequencies and a worked numerical example.',
+  '/images/genetics.webp', 'A reddish-brown Gir cow with a pronounced hump, long pendulous ears, and curved horns standing in profile on dry straw in an open farmyard.', 'A study guide explaining the Hardy-Weinberg principle with allele frequencies, genotype frequencies and a worked numerical example.',
   true, timestamptz '2026-01-15 00:00:00+00'
 );
 insert into articles (
@@ -1414,6 +1414,6 @@ Untimed reading can hide slow recall. Once a subject has been revised, attempt a
 In the final stretch, stop collecting new sources. Revise from condensed notes, redraw the diagrams you still cannot reproduce, and repeat the definitions that examinations regularly require. On the day before the paper, read the notification again for reporting time, permitted materials and identification requirements.
 
 A plan does not replace understanding with shortcuts. It makes the official syllabus visible, converts it into repeated recall, and uses questions to show what still needs work. That is a sound method for veterinary entrance preparation.', 'Study Guides', 'TOPICALLY Editorial Team',
-  '/images/icar.webp', 'Veterinary entrance examination study imagery', 'A study guide on planning revision for a veterinary entrance examination using the official syllabus, active recall, previous-year questions and mocks.',
+  '/images/icar.webp', 'Three students studying at a long library table, taking notes among open books with wooden bookshelves behind them.', 'A study guide on planning revision for a veterinary entrance examination using the official syllabus, active recall, previous-year questions and mocks.',
   true, timestamptz '2026-01-15 00:00:00+00'
 );

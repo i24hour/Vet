@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { AppError } from "@/lib/errors";
 import { errorResponse, requestUser } from "@/lib/http";
-import type { PaperQuestion } from "@/lib/exams";
+import { reviewAllowed, type PaperQuestion, type Test } from "@/lib/exams";
 
 function publicPaper(paper: PaperQuestion[]) {
   return paper.map(({ id, prompt, options, subject, marks, negative }) => ({ id, prompt, options, subject, marks, negative }));
@@ -39,7 +39,10 @@ export async function GET(req: Request) {
         id: string; test_id: string; paper: PaperQuestion[]; answers: Record<string, number>; started_at: Date; deadline_at: Date;
         submitted_at: Date | null; auto_submitted: boolean; score: number | null; max_score: number | null;
         correct_count: number | null; incorrect_count: number | null; unattempted_count: number | null; time_taken_seconds: number | null;
-      }>("select id, test_id, paper, answers, started_at, deadline_at, submitted_at, auto_submitted, score, max_score, correct_count, incorrect_count, unattempted_count, time_taken_seconds from attempts where user_id = $1 order by started_at desc", [user.id]),
+        review_mode: Test["review_mode"]; available_until: Date | null;
+      }>(`select a.id, a.test_id, a.paper, a.answers, a.started_at, a.deadline_at, a.submitted_at, a.auto_submitted, a.score, a.max_score,
+                a.correct_count, a.incorrect_count, a.unattempted_count, a.time_taken_seconds, t.review_mode, t.available_until
+         from attempts a join tests t on t.id = a.test_id where a.user_id = $1 order by a.started_at desc`, [user.id]),
       db.query("select id, title, body, link, read_at, created_at from notifications where user_id = $1 order by created_at desc", [user.id]),
       db.query("select id, ref_no, kind, course_interest, message, status, created_at from enquiries where user_id = $1 order by created_at desc", [user.id]),
     ]);
@@ -51,9 +54,9 @@ export async function GET(req: Request) {
       enrolments,
       orders,
       lesson_progress: progress,
-      attempts: attempts.map((a) => ({
+      attempts: attempts.map(({ review_mode, available_until, ...a }) => ({
         ...a,
-        paper: a.submitted_at ? a.paper : publicPaper(a.paper),
+        paper: a.submitted_at && reviewAllowed({ review_mode, available_until }) ? a.paper : publicPaper(a.paper),
       })),
       notifications,
       enquiries,

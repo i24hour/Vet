@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Empty, PageHeader, Status } from "@/components/ui";
 import { FilterBar, FilterField, FilterSelect, Pager, TableCard } from "@/components/admin/ui";
 import { db } from "@/lib/db";
+import { isUuid } from "@/lib/access";
 import { ENQUIRY_KINDS, ENQUIRY_STATUSES } from "@/lib/enquiries";
 import { dateTime, label } from "@/lib/format";
 import { requireStaff } from "@/lib/session";
@@ -22,9 +23,12 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
   if (q) { params.push(like(q)); where.push(`(e.name ilike $${params.length} escape '\\' or e.mobile ilike $${params.length} escape '\\')`); }
   if (status) { params.push(status); where.push(`e.status = $${params.length}`); }
   if (kind) { params.push(kind); where.push(`e.kind = $${params.length}`); }
-  if (course) { params.push(course); where.push(`e.course_id = $${params.length}`); }
-  if (from) { params.push(from); where.push(`e.created_at >= $${params.length}::date`); }
-  if (to) { params.push(to); where.push(`e.created_at < ($${params.length}::date + interval '1 day')`); }
+  if (course) {
+    if (isUuid(course)) { params.push(course); where.push(`e.course_id = $${params.length}`); }
+    else where.push("false");
+  }
+  if (from && /^\d{4}-\d{2}-\d{2}$/.test(from)) { params.push(from); where.push(`e.created_at >= $${params.length}::date`); }
+  if (to && /^\d{4}-\d{2}-\d{2}$/.test(to)) { params.push(to); where.push(`e.created_at < ($${params.length}::date + interval '1 day')`); }
   const clause = where.join(" and ");
   const total = (await db.one<{ n: number }>(`select count(*)::int as n from enquiries e where ${clause}`, params))?.n ?? 0;
   params.push(size, offset);

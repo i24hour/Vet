@@ -5,6 +5,7 @@ import "./globals.css";
 import { Toaster } from "@/components/shell";
 import { Analytics } from "@/components/site/analytics";
 import { BRAND, env, siteUrl } from "@/lib/config";
+import { hasSiteUrl } from "@/lib/seo";
 
 const description = "Structured online courses, recorded lectures, study material and mock tests for BVSc & AH students, veterinary graduates and ICAR and UPSC aspirants.";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: { default: `${BRAND} | Learn. Practise. Prepare. Excel.`, template: "%s | TOPICALLY Academy" },
   description,
   applicationName: BRAND,
-  openGraph: { siteName: BRAND, type: "website", locale: "en_IN" },
+  openGraph: { siteName: BRAND, type: "website", locale: "en_IN", ...(hasSiteUrl() ? { images: [{ url: "/og.jpg", width: 1200, height: 630 }] } : {}) },
   verification: env("GOOGLE_SITE_VERIFICATION") ? { google: env("GOOGLE_SITE_VERIFICATION") } : undefined,
 };
 export const viewport: Viewport = { themeColor: "#101B2D" };
@@ -23,10 +24,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <head>
-        <meta property="og:image" content="/og.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        {!hasSiteUrl() && (
+          <>
+            <meta property="og:image" content="/og.jpg" />
+            <meta property="og:image:type" content="image/jpeg" />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+          </>
+        )}
         <meta name="twitter:card" content="summary_large_image" />
       </head>
       <body>

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FocusShell } from "@/components/student/topbar";
 import { ExamPlayer } from "@/components/student/exam-player";
 import { Alert, PageHeader } from "@/components/ui";
 import { isUuid } from "@/lib/access";
 import { getAttempt, percent, publicPaper, reviewAllowed } from "@/lib/exams";
 import { duration } from "@/lib/format";
 import { requireUser } from "@/lib/session";
+
+export const metadata = { title: "Test", robots: { index: false, follow: false } };
 
 export default async function ExamPage({ params }: { params: Promise<{ attemptId: string }> }) {
   const { attemptId } = await params;
@@ -32,6 +35,7 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
   const review = reviewAllowed(test);
 
   return (
+    <FocusShell>
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-8">
       <PageHeader title={test.title} description="Your result" back={{ href: `/dashboard/tests/${test.id}`, label: "Back to test" }} />
       {attempt.auto_submitted && <Alert tone="warn">This attempt was submitted automatically when the time ended.</Alert>}
@@ -95,5 +99,6 @@ export default async function ExamPage({ params }: { params: Promise<{ attemptId
 
       <div className="mt-8"><Link href="/dashboard/tests" className="btn btn-outline">All tests</Link></div>
     </div>
+    </FocusShell>
   );
 }

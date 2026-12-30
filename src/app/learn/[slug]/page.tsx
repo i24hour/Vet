@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { followCourseSlug } from "@/components/student/data";
 import { Empty, PageHeader } from "@/components/ui";
-import { canAccessCourse, canManageCourse } from "@/lib/access";
+import { canAccessCourse, canManageCourse, hasEnrolment } from "@/lib/access";
 import { flatLessons, myCourses, outline } from "@/lib/learning";
 import { requireUser } from "@/lib/session";
 
@@ -15,6 +15,7 @@ export default async function LearnIndexPage({ params }: { params: Promise<{ slu
 
   const staff = await canManageCourse(user, course.id);
   const enrolled = await canAccessCourse(user, course.id);
+  if (course.status !== "published" && !staff && !(await hasEnrolment(user.id, course.id))) notFound();
   const modules = await outline(course.id, { userId: user.id, includeDrafts: staff });
   const lessons = flatLessons(modules);
 
@@ -34,7 +35,7 @@ export default async function LearnIndexPage({ params }: { params: Promise<{ slu
     redirect(`/learn/${course.slug}/${next.id}`);
   }
 
-  const preview = lessons.find((l) => l.is_preview);
+  const preview = course.status === "published" ? lessons.find((l) => l.is_preview) : undefined;
   if (preview) redirect(`/learn/${course.slug}/${preview.id}`);
 
   return (

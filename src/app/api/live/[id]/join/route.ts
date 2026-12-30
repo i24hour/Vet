@@ -10,6 +10,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     const user = await requestUser(req);
     if (!user) throw new AppError("Please log in to join this class.", 401);
     if (!isUuid(id)) throw notFoundError();
-    return new Response(null, { status: 302, headers: { location: await joinLink(user, id), "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+    const location = await joinLink(user, id);
+    if (!/^https:\/\/[^\s]+$/i.test(location)) throw new AppError("The meeting link is invalid.", 400);
+    return new Response(null, { status: 302, headers: { location, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
   } catch (err) { return errorPage(err); }
 }

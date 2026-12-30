@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Eye, Scale, Sprout } from "lucide-react";
 import { Markdown } from "@/components/markdown";
 import { PageHero, SectionHead } from "@/components/ui";
-import { meta } from "@/lib/seo";
+import { altFor, meta } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 
 export const metadata = meta("About Us", "TOPICALLY Veterinary & Animal Science Academy offers structured online education for veterinary students, graduates and competitive exam aspirants.", "/about");
@@ -30,7 +30,7 @@ export default async function About() {
             <h2 className="h-section mb-6">TOPICALLY Veterinary &amp; Animal Science Academy</h2>
             <Markdown text={s.about || `${s.intro}\n\nVeterinary science is broad and demanding. Students often move between scattered notes, lectures and question banks. TOPICALLY brings that work into a single, orderly path: learn a topic, practise it, prepare with timed tests and track what improves.\n\nOur courses cover the foundational subjects of the veterinary curriculum as well as preparation for postgraduate entrance and the Civil Services optional in Animal Husbandry and Veterinary Science.`} />
           </div>
-          <img src="/images/about.webp" alt="Veterinary professional examining an animal" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          <img src="/images/about.webp" alt={altFor("/images/about.webp")} className="aspect-[4/3] w-full rounded-xl object-cover" />
         </div>
       </section>
       <section className="section">

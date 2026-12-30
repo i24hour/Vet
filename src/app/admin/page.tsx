@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, CreditCard, GraduationCap, MessageSquare, Radio, Users, ClipboardList, IndianRupee } from "lucide-react";
+import { BookOpen, CreditCard, GraduationCap, MessageSquare, Radio, Users, ClipboardList, IndianRupee, CheckCircle2, Circle } from "lucide-react";
 import { Alert, Empty, PageHeader, Stat, Status } from "@/components/ui";
 import { TableCard } from "@/components/admin/ui";
 import { db } from "@/lib/db";
@@ -79,10 +79,10 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
       <div className="mt-7 grid gap-5 lg:grid-cols-2">
         <section className="panel">
           <h2 className="panel-title">Setup checklist</h2>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4 space-y-3 text-sm">
             {items.map((i) => (
               <li key={i.label} className="flex items-start justify-between gap-3">
-                <span className={i.ok ? "text-muted" : "text-navy"}>{i.ok ? "Done · " : "To do · "}{i.label}</span>
+                <span className={`flex items-start gap-2.5 ${i.ok ? "text-muted" : "text-navy"}`}>{i.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-label="Done" /> : <Circle className="mt-0.5 size-4 shrink-0 text-gold" aria-label="To do" />}{i.label}</span>
                 {!i.ok && can(user.role, i.href.includes("settings") ? "settings" : i.href.includes("payments") ? "payments" : "courses") && <Link href={i.href} className="link shrink-0">Open</Link>}
               </li>
             ))}

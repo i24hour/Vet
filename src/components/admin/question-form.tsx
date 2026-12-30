@@ -26,7 +26,7 @@ export function QuestionForm({ testId, question }: {
 }) {
   const [options, setOptions] = useState(question?.options?.length ? question.options : ["", "", "", ""]);
   return (
-    <ActionForm action="admin.question.save" data={{ options }} submit={question ? "Save question" : "Add question"} reset={!question} className="space-y-4">
+    <ActionForm action="admin.question.save" data={{ options }} submit={question ? "Save question" : "Add question"} reset={!question} className="space-y-4" onSuccess={() => { if (!question) setOptions(["", "", "", ""]); }}>
       <Hidden name="test_id" value={testId} />
       {question && <Hidden name="id" value={question.id} />}
       <TextArea label="Question" name="prompt" required defaultValue={question?.prompt} rows={3} />

@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/ui";
 import { BRAND, siteUrl } from "@/lib/config";
 import { db } from "@/lib/db";
 import { listCourses } from "@/lib/learning";
-import { meta } from "@/lib/seo";
+import { altFor, meta } from "@/lib/seo";
 import { currentUser } from "@/lib/session";
 import { getSettings } from "@/lib/settings";
 
@@ -60,7 +60,7 @@ export default async function Home() {
             <p className="eyebrow">Learn. Practise. Prepare. Excel.</p>
             <h1 className="mt-6 text-[2.6rem] leading-[1.08] font-semibold sm:text-6xl lg:text-[4rem]">{s.hero_title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{s.hero_subtitle}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap [&>a]:px-3 sm:[&>a]:px-7 [&>a:first-child]:col-span-2">
               <Link href="/courses" className="btn btn-primary btn-lg">Explore Courses <ArrowRight className="size-4" /></Link>
               {user ? <Link href="/dashboard" className="btn btn-ghost btn-lg">Go to Dashboard</Link> : (
                 <>
@@ -72,8 +72,8 @@ export default async function Home() {
           </div>
           <div className="rise relative mx-auto w-full max-w-xl [animation-delay:120ms] lg:max-w-none">
             <div className="absolute -top-3 -right-3 hidden size-full rounded-t-[10rem] rounded-b-xl border border-gold/50 sm:block" aria-hidden />
-            <img src="/images/hero.webp" alt="A veterinarian caring for livestock" fetchPriority="high" className="relative aspect-[5/4] w-full rounded-t-[6rem] rounded-b-xl object-cover sm:aspect-[1/1] sm:rounded-t-[10rem] lg:aspect-[10/11]" />
-            <div className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-xl border border-white/10 bg-slate/95 p-4 shadow-2xl backdrop-blur sm:right-auto sm:-left-8 sm:max-w-xs">
+            <img src="/images/hero.webp" alt={altFor("/images/hero.webp")} fetchPriority="high" className="relative aspect-[5/4] w-full rounded-t-[6rem] rounded-b-xl object-cover sm:aspect-[1/1] sm:rounded-t-[10rem] lg:aspect-[10/11]" />
+            <div className="absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-xl border border-white/10 bg-slate/95 p-4 shadow-2xl backdrop-blur sm:right-auto sm:-left-8">
               <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-gold/15 text-gold"><GraduationIcon /></span>
               <div><p className="font-serif text-lg font-semibold text-white">From first year to final exam</p><p className="text-xs text-white/65">BVSc &amp; AH · ICAR AIEEA PG · UPSC</p></div>
             </div>
@@ -89,7 +89,7 @@ export default async function Home() {
       <section className="section bg-white">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            <img src="/images/about.webp" alt="Veterinary professional at work with an animal" loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
+            <img src="/images/about.webp" alt={altFor("/images/about.webp")} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
             <div className="absolute -right-4 -bottom-4 -z-0 hidden h-32 w-32 border-r-2 border-b-2 border-gold sm:block" aria-hidden />
           </div>
           <div>
@@ -171,7 +171,7 @@ export default async function Home() {
               ))}
             </div>
           </div>
-          <img src="/images/lab.webp" alt="Laboratory work in veterinary science" loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-[5/5]" />
+          <img src="/images/lab.webp" alt={altFor("/images/lab.webp")} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover lg:aspect-[5/5]" />
         </div>
       </section>
 

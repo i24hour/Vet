@@ -5,6 +5,7 @@ import { AppError, notFoundError } from "@/lib/errors";
 import { mergeCourses } from "@/lib/merge";
 import { audit } from "@/lib/monitor";
 import { uniqueSlug } from "@/lib/admin/slug";
+import { slugify } from "@/lib/format";
 import { bool, id, int, optional, optionalId, rupeesToPaise, text } from "@/lib/validate";
 
 const validity = z.union([z.literal(""), z.null(), int(1, 36500, "Validity")]).optional().transform((v) => (v === "" || v == null ? null : v));
@@ -50,7 +51,9 @@ async function loadCourse(courseId: string) {
 
 export const courseActions: Record<string, Action> = {
   "admin.course.save": action("courses", courseSchema, async (i, { user, ip }) => {
-    const slug = i.slug ? i.slug.toLowerCase() : await uniqueSlug("courses", i.title, i.id);
+    const requested = i.slug ? slugify(i.slug) : "";
+    if (i.slug && !requested) throw new AppError("Enter a slug using letters, numbers or hyphens.");
+    const slug = requested || await uniqueSlug("courses", i.title, i.id);
     const thumb = i.thumbnail_url || "/images/fallback.webp";
     const fields = [
       slug, i.title, i.short_description, i.description, i.category || "Subject Course", i.subject, i.exam,

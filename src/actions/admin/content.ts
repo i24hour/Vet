@@ -85,8 +85,9 @@ export const contentActions: Record<string, Action> = {
   }), async (i, { user, ip }) => {
     await assertManageCourse(user, i.course_id);
     if (i.id) {
-      const courseId = await courseOfModule(i.id);
-      await assertManageCourse(user, courseId);
+      const existingCourse = await courseOfModule(i.id);
+      await assertManageCourse(user, existingCourse);
+      if (existingCourse !== i.course_id) throw new AppError("That module does not belong to this course.");
       await db.query("update modules set title = $2, description = $3 where id = $1", [i.id, i.title, i.description]);
       await audit(user, "module.update", "module", i.id, { title: i.title }, ip);
       return { message: "Module saved." };
@@ -120,6 +121,11 @@ export const contentActions: Record<string, Action> = {
     const courseId = await courseOfModule(i.module_id);
     await assertManageCourse(user, courseId);
     if (i.id) {
+      const chapter = await db.one<{ module_id: string }>("select module_id from chapters where id = $1", [i.id]);
+      if (!chapter) throw notFoundError("Chapter not found.");
+      const existingCourse = await courseOfModule(chapter.module_id);
+      await assertManageCourse(user, existingCourse);
+      if (chapter.module_id !== i.module_id) throw new AppError("That chapter does not belong to this module.");
       await db.query("update chapters set title = $2 where id = $1", [i.id, i.title]);
       await audit(user, "chapter.update", "chapter", i.id, { title: i.title }, ip);
       return { message: "Chapter saved." };
@@ -157,6 +163,7 @@ export const contentActions: Record<string, Action> = {
     if (i.id) {
       const existing = await courseOfLesson(i.id);
       await assertManageCourse(user, existing.course_id);
+      if (existing.course_id !== courseId) throw new AppError("That lesson does not belong to this course.");
       await db.query(
         `update lessons set chapter_id=$2, title=$3, summary=$4, body=$5, practice=$6, duration_minutes=$7, is_preview=$8, published=$9,
            video_provider=$10, video_ref=$11, video_low_ref=$12 where id=$1`,
@@ -211,10 +218,15 @@ export const contentActions: Record<string, Action> = {
       url = "";
     }
     if (i.id) {
-      await db.query(
-        "update resources set title=$2, kind=$3, file_id=$4, url=$5, downloadable=$6, lesson_id=$7 where id=$1 and course_id=$8",
+      const existing = await db.one<{ course_id: string }>("select course_id from resources where id = $1", [i.id]);
+      if (!existing) throw notFoundError("Resource not found.");
+      await assertManageCourse(user, existing.course_id);
+      if (existing.course_id !== i.course_id) throw new AppError("That resource does not belong to this course.");
+      const row = await db.one(
+        "update resources set title=$2, kind=$3, file_id=$4, url=$5, downloadable=$6, lesson_id=$7 where id=$1 and course_id=$8 returning id",
         [i.id, i.title, i.kind, fileId, url, i.downloadable, i.lesson_id, i.course_id],
       );
+      if (!row) throw notFoundError("Resource not found.");
       await audit(user, "resource.update", "resource", i.id, { title: i.title }, ip);
       return { message: "Resource saved." };
     }

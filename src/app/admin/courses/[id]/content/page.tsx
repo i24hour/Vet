@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ActionButton, ActionForm, Field, Hidden } from "@/components/form";
+import { ActionButton, ActionForm, Field, Hidden, Modal } from "@/components/form";
 import { Empty, PageHeader } from "@/components/ui";
 import { ResourceForm } from "@/components/admin/lesson-form";
 import { FormSection } from "@/components/admin/ui";
@@ -41,33 +41,37 @@ export default async function CourseContentPage({ params }: { params: Promise<{ 
                 {m.description && <p className="text-sm text-muted">{m.description}</p>}
               </div>
               <div className="flex flex-wrap gap-1">
-                <ActionButton action="admin.module.move" data={{ id: m.id, direction: "up" }}>Up</ActionButton>
-                <ActionButton action="admin.module.move" data={{ id: m.id, direction: "down" }}>Down</ActionButton>
-                <ActionButton action="admin.module.delete" data={{ id: m.id }} className="btn btn-danger-quiet btn-sm" confirm="Delete this module and all of its chapters and lessons?">Delete</ActionButton>
-              </div>
-            </div>
-            <ActionForm action="admin.module.save" submit="Rename module" className="grid gap-3 sm:grid-cols-2">
+                <Modal trigger="Edit" title="Edit module" className="btn btn-quiet btn-sm">
+            <ActionForm action="admin.module.save" submit="Rename module" className="space-y-4">
               <Hidden name="id" value={m.id} />
               <Hidden name="course_id" value={id} />
               <Field label="Title" name="title" defaultValue={m.title} required />
               <Field label="Description" name="description" defaultValue={m.description} />
             </ActionForm>
+                </Modal>
+                <ActionButton action="admin.module.move" data={{ id: m.id, direction: "up" }}>Up</ActionButton>
+                <ActionButton action="admin.module.move" data={{ id: m.id, direction: "down" }}>Down</ActionButton>
+                <ActionButton action="admin.module.delete" data={{ id: m.id }} className="btn btn-danger-quiet btn-sm" confirm="Delete this module and all of its chapters and lessons?">Delete</ActionButton>
+              </div>
+            </div>
 
             {m.chapters.map((ch) => (
               <div key={ch.id} className="rounded-lg border border-line p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold text-navy">{ch.title}</h3>
                   <div className="flex flex-wrap gap-1">
+                    <Modal trigger="Edit" title="Edit chapter" className="btn btn-quiet btn-sm">
+                <ActionForm action="admin.chapter.save" submit="Rename" className="space-y-4">
+                  <Hidden name="id" value={ch.id} />
+                  <Hidden name="module_id" value={m.id} />
+                  <Field label="Chapter title" name="title" defaultValue={ch.title} required />
+                </ActionForm>
+                    </Modal>
                     <ActionButton action="admin.chapter.move" data={{ id: ch.id, direction: "up" }}>Up</ActionButton>
                     <ActionButton action="admin.chapter.move" data={{ id: ch.id, direction: "down" }}>Down</ActionButton>
                     <ActionButton action="admin.chapter.delete" data={{ id: ch.id }} className="btn btn-danger-quiet btn-sm" confirm="Delete this chapter and its lessons?">Delete</ActionButton>
                   </div>
                 </div>
-                <ActionForm action="admin.chapter.save" submit="Rename" className="mb-3 flex flex-wrap items-end gap-3">
-                  <Hidden name="id" value={ch.id} />
-                  <Hidden name="module_id" value={m.id} />
-                  <Field label="Chapter title" name="title" defaultValue={ch.title} required wrap="min-w-56 flex-1" />
-                </ActionForm>
                 {ch.lessons.length === 0 ? <p className="text-sm text-muted">No lessons in this chapter.</p> : (
                   <ul className="divide-y divide-line">
                     {ch.lessons.map((l) => (
@@ -79,6 +83,7 @@ export default async function CourseContentPage({ params }: { params: Promise<{ 
                         <div className="flex flex-wrap gap-1">
                           <ActionButton action="admin.lesson.move" data={{ id: l.id, direction: "up" }}>Up</ActionButton>
                           <ActionButton action="admin.lesson.move" data={{ id: l.id, direction: "down" }}>Down</ActionButton>
+                          <Link href={`/admin/courses/${id}/lessons/${l.id}`} className="btn btn-outline btn-sm">Edit</Link>
                           <Link href={`/learn/${course.slug}/${l.id}`} className="btn btn-quiet btn-sm">Preview</Link>
                         </div>
                       </li>
@@ -86,7 +91,7 @@ export default async function CourseContentPage({ params }: { params: Promise<{ 
                   </ul>
                 )}
                 <div className="mt-3">
-                  <ActionForm action="admin.lesson.save" submit="Add lesson" className="flex flex-wrap items-end gap-3">
+                  <ActionForm action="admin.lesson.save" submit="Add lesson" submitClass="btn btn-outline" className="flex flex-wrap items-end gap-3">
                     <Hidden name="chapter_id" value={ch.id} />
                     <Hidden name="published" value="true" />
                     <Hidden name="duration_minutes" value="0" />
@@ -97,7 +102,7 @@ export default async function CourseContentPage({ params }: { params: Promise<{ 
               </div>
             ))}
 
-            <ActionForm action="admin.chapter.save" submit="Add chapter" reset className="flex flex-wrap items-end gap-3">
+            <ActionForm action="admin.chapter.save" submit="Add chapter" submitClass="btn btn-outline" reset className="flex flex-wrap items-end gap-3">
               <Hidden name="module_id" value={m.id} />
               <Field label="New chapter" name="title" required wrap="min-w-56 flex-1" />
             </ActionForm>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Award, BookOpen, ClipboardList, Radio } from "lucide-react";
+import { BookOpen, CheckCircle2, ClipboardList, TrendingUp } from "lucide-react";
 import { CourseCard } from "@/components/student/course-card";
 import { LiveJoin } from "@/components/student/live-join";
 import { VerifyBanner } from "@/components/student/verify-banner";
@@ -47,9 +47,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Active courses" value={active.length} icon={BookOpen} href="/dashboard/courses" />
-        <Stat label="Lessons completed" value={active.reduce((n, c) => n + c.completed_lessons, 0)} icon={Award} href="/dashboard/courses" />
+        <Stat label="Lessons completed" value={active.reduce((n, c) => n + c.completed_lessons, 0)} icon={CheckCircle2} href="/dashboard/courses" />
         <Stat label="Tests attempted" value={stats.attempts.length} icon={ClipboardList} href="/dashboard/tests" />
-        <Stat label="Average score" value={stats.attempts.length ? `${stats.average}%` : "—"} hint={stats.attempts.length ? `Best ${stats.best}%` : "No submitted tests yet"} icon={Radio} href="/dashboard/performance" />
+        <Stat label="Average score" value={stats.attempts.length ? `${stats.average}%` : "—"} hint={stats.attempts.length ? `Best ${stats.best}%` : "No submitted tests yet"} icon={TrendingUp} href="/dashboard/performance" />
       </section>
 
       {resume && (

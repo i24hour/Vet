@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { integrations } from "@/lib/config";
+import { INTEGRATION_LABELS, integrations } from "@/lib/config";
 import { getSettings } from "@/lib/settings";
 import { andCourses } from "./query";
 
@@ -41,8 +41,8 @@ export async function setupChecklist() {
   ]);
   const missingContact = !settings.contact_email || !settings.contact_phone;
   const missingIntegrations = (Object.entries(integrations) as [keyof typeof integrations, () => boolean][])
-    .filter(([, ready]) => !ready())
-    .map(([name]) => name);
+    .filter(([name, ready]) => !ready() && !INTEGRATION_LABELS[name].includes("optional"))
+    .map(([name]) => INTEGRATION_LABELS[name]);
   return {
     unconfirmedPrices: prices?.n ?? 0,
     unverifiedSyllabi: syllabi?.n ?? 0,

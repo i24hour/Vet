@@ -27,7 +27,7 @@ export default async function NotificationsPage() {
                   {n.body && <p className="mt-1 whitespace-pre-wrap text-sm text-muted">{n.body}</p>}
                   <p className="mt-2 text-xs text-muted">{dateTime(n.created_at)}</p>
                 </div>
-                {n.link && <Link href={n.link} className="btn btn-quiet btn-sm">Open</Link>}
+                {n.link.startsWith("/") && !n.link.startsWith("//") && !/[\\\r\n\t]/.test(n.link) && <Link href={n.link} className="btn btn-quiet btn-sm">Open</Link>}
               </div>
             </li>
           ))}

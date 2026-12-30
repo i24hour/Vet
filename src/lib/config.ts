@@ -28,3 +28,8 @@ export const integrations = {
   bunny: () => Boolean(env("BUNNY_LIBRARY_ID") && env("BUNNY_TOKEN_KEY")),
   cron: () => Boolean(env("CRON_SECRET")),
 };
+
+export const INTEGRATION_LABELS: Record<keyof typeof integrations, string> = {
+  razorpay: "Razorpay payments", razorpayWebhook: "Razorpay webhook", email: "Email delivery", whatsapp: "WhatsApp (optional)",
+  s3: "File storage (optional)", bunny: "Video hosting (optional)", cron: "Scheduled jobs",
+};

@@ -18,7 +18,7 @@ export default async function ProfilePage() {
           <ActionForm action="account.update" submit="Save profile">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Full name" name="full_name" required defaultValue={user.full_name} />
-              <Field label="Mobile" name="mobile" required defaultValue={user.mobile} />
+              <Field label="Mobile" name="mobile" required={user.role === "student"} defaultValue={user.mobile} />
               <Field label="Email" name="email_display" defaultValue={user.email} disabled />
               <Field label="College" name="college" defaultValue={user.college} />
               <Field label="Qualification" name="qualification" defaultValue={user.qualification} />

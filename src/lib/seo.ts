@@ -1,3 +1,4 @@
+import credits from "@/content/image-credits.json";
 import type { Metadata } from "next";
 import { BRAND, env, siteUrl } from "./config";
 
@@ -16,3 +17,5 @@ export function meta(title: string, description: string, path: string, image?: s
   };
 }
 export { siteUrl };
+
+export const altFor = (file: string, fallback = "") => credits.find((c) => c.file === file)?.alt ?? fallback;

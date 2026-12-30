@@ -74,7 +74,7 @@ export function ActionForm({ action, data, children, className = "space-y-5", su
       const r = await callAction(action, { ...collect(form), ...data });
       if (r.redirect) {
         if (action.startsWith("auth.")) window.location.assign(r.redirect);
-        else { close?.(); router.push(r.redirect); router.refresh(); }
+        else { if (r.message) toast(r.message); setBusy(false); close?.(); router.push(r.redirect); router.refresh(); }
         return;
       }
       if (reset) form.reset();

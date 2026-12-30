@@ -15,6 +15,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     else if (!(await canAccessCourse(user, r.course_id))) throw forbidden("Enrol in this course to open this material.");
     const download = r.downloadable && new URL(req.url).searchParams.get("download") === "1";
     const to = r.file_id ? await signedFileUrl(r.file_id, user?.id ?? null, { download }) : r.url;
+    if (!r.file_id && !/^https:\/\/[^\s]+$/i.test(to)) throw notFoundError("Material not found.");
     return new Response(null, { status: 302, headers: { location: to, "cache-control": "no-store" } });
   } catch (err) { return errorPage(err); }
 }

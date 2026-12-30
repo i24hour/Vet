@@ -13,7 +13,13 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
   await requireStaff("students");
   const { id } = await params;
   if (!isUuid(id)) notFound();
-  const student = await db.one("select * from users where id = $1", [id]);
+  const student = await db.one<{
+    id: string; full_name: string; email: string; mobile: string; role: string; status: string;
+    college: string; qualification: string; interest: string; email_verified_at: Date | null; created_at: Date;
+  }>(
+    "select id, full_name, email, mobile, role, status, college, qualification, interest, email_verified_at, created_at from users where id = $1",
+    [id],
+  );
   if (!student) notFound();
   if (student.role !== "student") {
     return (

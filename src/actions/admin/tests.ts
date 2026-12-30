@@ -128,11 +128,12 @@ export const testAdminActions: Record<string, Action> = {
     await requireTest(user, i.test_id);
     if (i.correct_index >= i.options.length) throw new AppError("Choose a correct answer that matches an option.", 400, { correct_index: "Invalid correct answer" });
     if (i.id) {
-      await db.query(
+      const row = await db.one(
         `update questions set prompt=$2, options=$3::jsonb, correct_index=$4, explanation=$5, subject=$6, marks=$7, negative_marks=$8, lock_options=$9
-         where id=$1 and test_id=$10`,
+         where id=$1 and test_id=$10 returning id`,
         [i.id, i.prompt, JSON.stringify(i.options), i.correct_index, i.explanation, i.subject, i.marks, i.negative_marks, i.lock_options, i.test_id],
       );
+      if (!row) throw notFoundError("Question not found.");
       await audit(user, "question.update", "question", i.id, {}, ip);
       return { message: "Question saved." };
     }

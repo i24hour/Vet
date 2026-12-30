@@ -4,8 +4,9 @@ import { CheckoutForm } from "@/components/student/checkout-form";
 import { followCourseSlug } from "@/components/student/data";
 import { VerifyBanner } from "@/components/student/verify-banner";
 import { Alert, PageHeader } from "@/components/ui";
-import { hasEnrolment } from "@/lib/access";
+import { canManageCourse, hasEnrolment } from "@/lib/access";
 import { mustVerifyEmail } from "@/lib/auth";
+import { db } from "@/lib/db";
 import { enrolmentOpen } from "@/lib/payments";
 import { gatewayReady } from "@/lib/razorpay";
 import { requireUser } from "@/lib/session";
@@ -18,6 +19,11 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   if (course.slug !== slug) redirect(`/checkout/${course.slug}`);
 
   const enrolled = await hasEnrolment(user.id, course.id);
+  const staff = await canManageCourse(user, course.id);
+  if (course.status !== "published" && !enrolled && !staff) {
+    const prior = await db.one("select 1 from orders where user_id = $1 and course_id = $2", [user.id, course.id]);
+    if (!prior) notFound();
+  }
   const open = enrolmentOpen(course);
   const verify = await mustVerifyEmail(user);
   const paid = course.price_paise > 0;

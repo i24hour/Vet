@@ -6,7 +6,7 @@ import { courseLesson, followCourseSlug, lessonProgress, lessonQuiz, lessonResou
 import { LmsOutline } from "@/components/student/lms-outline";
 import { VideoPlayer } from "@/components/student/video-player";
 import { Alert, Badge, Empty, PageHeader } from "@/components/ui";
-import { canAccessLesson, canManageCourse, hasEnrolment, lessonCourse } from "@/lib/access";
+import { canAccessLesson, canManageCourse, hasEnrolment, isUuid, lessonCourse } from "@/lib/access";
 import { label } from "@/lib/format";
 import { flatLessons, outline } from "@/lib/learning";
 import { currentUser } from "@/lib/session";
@@ -19,7 +19,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   if (!course) notFound();
   if (course.slug !== slug) redirect(`/learn/${course.slug}/${lessonId}`);
 
-  const access = await lessonCourse(lessonId);
+  const access = isUuid(lessonId) ? await lessonCourse(lessonId) : null;
   if (!access || access.course_id !== course.id) notFound();
 
   const allowed = await canAccessLesson(user, access);
@@ -27,18 +27,22 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
 
   const staff = user ? await canManageCourse(user, course.id) : false;
   const enrolled = user ? await hasEnrolment(user.id, course.id) : false;
+  if (course.status !== "published" && !staff && !enrolled) notFound();
   const modules = await outline(course.id, { userId: user?.id, includeDrafts: staff });
+  const outlineNav = modules.map((m) => ({
+    ...m,
+    chapters: m.chapters.map((ch) => ({
+      ...ch,
+      lessons: ch.lessons.map((l) => ({ ...l, summary: "" })),
+    })),
+  }));
   const lessons = flatLessons(modules);
   const listed = lessons.find((l) => l.id === lessonId);
   if (!listed && !staff) notFound();
   const lesson = allowed ? await courseLesson(lessonId) : null;
   if (allowed && !lesson) notFound();
   const title = lesson?.title ?? listed?.title ?? "Lesson";
-  const lockedIds: string[] = [];
-  for (const item of lessons) {
-    const meta = { id: item.id, course_id: course.id, is_preview: item.is_preview, published: item.published, course_status: course.status };
-    if (!(await canAccessLesson(user, meta))) lockedIds.push(item.id);
-  }
+  const lockedIds = staff || enrolled ? [] : lessons.filter((l) => !(l.is_preview && course.status === "published")).map((l) => l.id);
   const index = lessons.findIndex((l) => l.id === lessonId);
   const prev = index > 0 ? lessons[index - 1] : null;
   const next = index >= 0 && index < lessons.length - 1 ? lessons[index + 1] : null;
@@ -47,8 +51,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
       <PageHeader title={title} description={course.title} back={{ href: enrolled || staff ? "/dashboard/courses" : `/courses/${course.slug}`, label: enrolled || staff ? "My courses" : "Course details" }} />
       <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <LmsOutline slug={course.slug} modules={modules} currentId={lessonId} lockedIds={lockedIds} />
-        <div className="space-y-6">
+        <LmsOutline slug={course.slug} modules={outlineNav} currentId={lessonId} lockedIds={lockedIds} showPreview={!enrolled} />
+        <div className="min-w-0 space-y-6">
           {!allowed || !lesson ? (
             <div className="card">
               <Empty title="This lesson is locked" action={<Link href={user ? `/checkout/${course.slug}` : `/login?next=${encodeURIComponent(`/learn/${slug}/${lessonId}`)}`} className="btn btn-primary">{user ? "Enrol to unlock" : "Log in to continue"}</Link>}>
@@ -80,7 +84,7 @@ async function LessonBody({
     videoSource(lesson, userId),
     userId ? lessonProgress(userId, lesson.id) : Promise.resolve(null),
     lessonQuiz(lesson.id),
-    lessonResources(lesson.id, lesson.course_id),
+    lessonResources(lesson.id, lesson.course_id, enrolled),
   ]);
 
   return (
@@ -129,7 +133,7 @@ async function LessonBody({
         </section>
       )}
       {enrolled && (
-        <ActionButton action="lesson.progress" data={{ lessonId: lesson.id, completed: !progress?.completed_at }} className="btn btn-primary">
+        <ActionButton action="lesson.progress" data={{ lessonId: lesson.id, completed: !progress?.completed_at }} className={progress?.completed_at ? "btn btn-quiet" : "btn btn-primary"}>
           {progress?.completed_at ? "Mark as incomplete" : "Mark complete"}
         </ActionButton>
       )}

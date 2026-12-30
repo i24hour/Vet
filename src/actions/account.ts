@@ -77,9 +77,10 @@ export const accountActions: Record<string, Action> = {
     return { message: "Verification email sent." };
   }),
   "account.update": action("user", z.object({
-    full_name: text(120, 2, "Full name"), mobile, college: optional(160), qualification: optional(100), interest: optional(160),
+    full_name: text(120, 2, "Full name"), mobile: z.union([z.literal(""), mobile]), college: optional(160), qualification: optional(100), interest: optional(160),
     email_notifications: bool, whatsapp_opt_in: bool, marketing_opt_in: bool,
   }), async (i, { user }) => {
+    if (!i.mobile && !isStaff(user.role)) throw new AppError("Mobile number is required", 400, { mobile: "Mobile number is required" });
     await db.query(
       `update users set full_name=$2, mobile=$3, college=$4, qualification=$5, interest=$6, email_notifications=$7, whatsapp_opt_in=$8, marketing_opt_in=$9, updated_at=now() where id=$1`,
       [user.id, i.full_name, i.mobile, i.college, i.qualification, i.interest, i.email_notifications, i.whatsapp_opt_in, i.marketing_opt_in],

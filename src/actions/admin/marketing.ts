@@ -5,6 +5,7 @@ import { AppError, notFoundError } from "@/lib/errors";
 import { audit } from "@/lib/monitor";
 import { notifyCourse } from "@/lib/notify";
 import { uniqueSlug } from "@/lib/admin/slug";
+import { slugify } from "@/lib/format";
 import { bool, id, int, linkOrPath, optional, optionalDate, optionalId, rupeesToPaise, text } from "@/lib/validate";
 
 export const marketingActions: Record<string, Action> = {
@@ -144,7 +145,9 @@ export const marketingActions: Record<string, Action> = {
     category: optional(80), author_name: optional(120), cover_url: optional(500), cover_alt: optional(160),
     meta_description: optional(300), published: bool,
   }), async (i, { user, ip }) => {
-    const slug = i.slug ? i.slug.toLowerCase() : await uniqueSlug("articles", i.title, i.id);
+    const requested = i.slug ? slugify(i.slug) : "";
+    if (i.slug && !requested) throw new AppError("Enter a slug using letters, numbers or hyphens.");
+    const slug = requested || await uniqueSlug("articles", i.title, i.id);
     if (i.id) {
       const existing = await db.one<{ published: boolean; published_at: Date | null }>("select published, published_at from articles where id = $1", [i.id]);
       if (!existing) throw notFoundError("Article not found.");

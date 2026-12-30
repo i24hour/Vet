@@ -129,11 +129,13 @@ export async function lessonQuiz(lessonId: string) {
   );
 }
 
-export async function lessonResources(lessonId: string, courseId: string) {
+export async function lessonResources(lessonId: string, courseId: string, includeCourseLevel = true) {
   return db.query<{ id: string; title: string; kind: string; downloadable: boolean }>(
-    `select id, title, kind, downloadable from resources
-     where lesson_id = $1 or (course_id = $2 and lesson_id is null) order by created_at`,
-    [lessonId, courseId],
+    includeCourseLevel
+      ? `select id, title, kind, downloadable from resources
+         where lesson_id = $1 or (course_id = $2 and lesson_id is null) order by created_at`
+      : `select id, title, kind, downloadable from resources where lesson_id = $1 order by created_at`,
+    includeCourseLevel ? [lessonId, courseId] : [lessonId],
   );
 }
 

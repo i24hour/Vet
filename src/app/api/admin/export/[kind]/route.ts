@@ -1,12 +1,12 @@
 import { db } from "@/lib/db";
-import { managedCourseIds } from "@/lib/access";
+import { isUuid, managedCourseIds } from "@/lib/access";
 import { csvResponse, toCsv } from "@/lib/admin/csv";
 import { like, sp, type Search } from "@/lib/admin/query";
 import { errorPage } from "@/lib/error-page";
-import { forbidden } from "@/lib/errors";
+import { AppError, forbidden } from "@/lib/errors";
+import { requestUser } from "@/lib/http";
 import { audit } from "@/lib/monitor";
-import { can } from "@/lib/rbac";
-import { requireStaff } from "@/lib/session";
+import { can, isStaff } from "@/lib/rbac";
 
 const KINDS = ["students", "enrolments", "payments", "enquiries", "results"] as const;
 type Kind = (typeof KINDS)[number];
@@ -22,7 +22,9 @@ function allowed(role: Parameters<typeof can>[0], kind: Kind) {
 
 export async function GET(req: Request, { params }: { params: Promise<{ kind: string }> }) {
   try {
-    const user = await requireStaff();
+    const user = await requestUser(req);
+    if (!user) throw new AppError("Please log in to continue.", 401);
+    if (!isStaff(user.role)) throw forbidden();
     const { kind: raw } = await params;
     if (!KINDS.includes(raw as Kind)) return new Response("Unknown export.", { status: 404 });
     const kind = raw as Kind;
@@ -52,7 +54,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
       const course = sp(search, "course");
       if (status) { params.push(status); where.push(`o.status = $${params.length}`); }
       if (refund) { params.push(refund); where.push(`o.refund_status = $${params.length}`); }
-      if (course) { params.push(course); where.push(`o.course_id = $${params.length}`); }
+      if (course) {
+        if (isUuid(course)) { params.push(course); where.push(`o.course_id = $${params.length}`); }
+        else where.push("false");
+      }
       const rows = await db.query(
         `select u.full_name, u.email, o.course_title, o.amount_paise, o.status, o.gateway_payment_id, o.receipt_no, o.paid_at, o.created_at, o.refund_status
          from orders o join users u on u.id = o.user_id where ${where.join(" and ")} order by o.created_at desc`,
@@ -70,9 +75,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
       const to = sp(search, "to");
       if (status) { params.push(status); where.push(`status = $${params.length}`); }
       if (kindF) { params.push(kindF); where.push(`kind = $${params.length}`); }
-      if (course) { params.push(course); where.push(`course_id = $${params.length}`); }
-      if (from) { params.push(from); where.push(`created_at >= $${params.length}::date`); }
-      if (to) { params.push(to); where.push(`created_at < ($${params.length}::date + interval '1 day')`); }
+      if (course) {
+        if (isUuid(course)) { params.push(course); where.push(`course_id = $${params.length}`); }
+        else where.push("false");
+      }
+      if (from && /^\d{4}-\d{2}-\d{2}$/.test(from)) { params.push(from); where.push(`created_at >= $${params.length}::date`); }
+      if (to && /^\d{4}-\d{2}-\d{2}$/.test(to)) { params.push(to); where.push(`created_at < ($${params.length}::date + interval '1 day')`); }
       const rows = await db.query(`select ref_no, kind, name, mobile, email, course_interest, status, created_at from enquiries where ${where.join(" and ")} order by created_at desc`, params);
       csv = toCsv(["Ref", "Type", "Name", "Mobile", "Email", "Interest", "Status", "Received"], rows.map((r) => [r.ref_no, r.kind, r.name, r.mobile, r.email, r.course_interest, r.status, r.created_at]));
     } else {
@@ -80,7 +88,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
       const testId = sp(search, "test");
       const params: unknown[] = [];
       const where = ["a.submitted_at is not null"];
-      if (testId) { params.push(testId); where.push(`a.test_id = $${params.length}`); }
+      if (testId) {
+        if (isUuid(testId)) { params.push(testId); where.push(`a.test_id = $${params.length}`); }
+        else where.push("false");
+      }
       if (ids !== null) { params.push(ids); where.push(`t.course_id is not null and t.course_id = any($${params.length}::uuid[])`); }
       const rows = await db.query(
         `select u.full_name, u.email, t.title, a.score, a.max_score, a.correct_count, a.incorrect_count, a.unattempted_count, a.submitted_at
