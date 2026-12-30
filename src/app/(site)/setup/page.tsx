@@ -2,12 +2,12 @@ import { notFound } from "next/navigation";
 import { ActionForm, Field } from "@/components/form";
 import { AuthCard } from "@/components/site/auth-card";
 import { env } from "@/lib/config";
-import { db } from "@/lib/db";
+import { db, isReadOnly } from "@/lib/db";
 
 export const metadata = { title: "Administrator Setup", robots: { index: false } };
 
 export default async function Setup() {
-  if (env("ADMIN_SETUP_TOKEN").length < 16 || (await db.one("select 1 from users where role = 'super_admin'"))) notFound();
+  if (env("ADMIN_SETUP_TOKEN").length < 16 || (await isReadOnly()) || (await db.one("select 1 from users where role = 'super_admin'"))) notFound();
   return (
     <AuthCard title="Create the owner account" subtitle="This one-time page creates the first Super Admin.">
       <ActionForm action="auth.setup" submit="Create Super Admin" submitClass="btn btn-primary w-full">

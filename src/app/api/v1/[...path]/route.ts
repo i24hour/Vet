@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { canAccessLesson, isUuid, lessonCourse } from "@/lib/access";
 import { createSession, login, USER_COLUMNS, type User } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { assertWritable, db } from "@/lib/db";
 import { AppError, forbidden, notFoundError } from "@/lib/errors";
 import { availableTests } from "@/lib/exams";
 import { clientIp, errorResponse, requestUser } from "@/lib/http";
@@ -37,6 +37,7 @@ async function requireApiUser(req: Request) {
 export async function POST(req: Request, { params }: { params: Promise<{ path: string[] }> }) {
   try {
     const { path } = await params;
+    await assertWritable();
     await rateLimit(`v1:${clientIp(req)}`, 60, 300);
     if (path.length === 2 && path[0] === "auth" && path[1] === "token") {
       const body = z.object({ email, password: z.string().min(1).max(128) }).parse(await req.json().catch(() => ({})));

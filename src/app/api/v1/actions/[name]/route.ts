@@ -1,5 +1,6 @@
 import { actions } from "@/actions";
 import { SESSION_DAYS, userFromToken } from "@/lib/auth";
+import { assertWritable } from "@/lib/db";
 import { AppError, forbidden } from "@/lib/errors";
 import { assertSameOrigin, clientIp, errorResponse, requestToken, sendQueuedMail, sessionCookie } from "@/lib/http";
 import { rateLimit } from "@/lib/monitor";
@@ -15,6 +16,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ name: s
     if (raw.length > 500_000) throw new AppError("Request too large.", 413);
     let body: unknown;
     try { body = raw ? JSON.parse(raw) : {}; } catch { throw new AppError("Invalid JSON."); }
+    await assertWritable();
     const { token } = requestToken(req);
     const user = await userFromToken(token);
     if (act.access !== "public") {

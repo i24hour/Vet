@@ -8,8 +8,15 @@ if (url === "" || files.length === 0) {
   process.exit(0);
 }
 // The session lock needs a direct connection when DATABASE_URL goes through a pooler.
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED?.trim() || url });
-await client.connect();
+const expiresAt = Date.parse(process.env.DATABASE_EXPIRES_AT?.trim() ?? "");
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED?.trim() || url, connectionTimeoutMillis: 30_000 });
+try {
+  await client.connect();
+} catch (error) {
+  if (!(Date.now() >= expiresAt)) throw error;
+  console.warn("migrate: the temporary database has expired; the site will run read-only");
+  process.exit(0);
+}
 try {
   await client.query("set lock_timeout = '60s'");
   await client.query("select pg_advisory_lock(7272741)");
