@@ -83,7 +83,7 @@ export function ActionForm({ action, data, children, className = "space-y-5", su
       }
       if (reset) form.reset();
       onSuccess?.(r);
-      if (close) { if (r.message) toast(r.message); close(); }
+      if (close && !done) { if (r.message) toast(r.message); close(); }
       else if (r.message) setOk(r.message);
       router.refresh();
     } catch (err) {
