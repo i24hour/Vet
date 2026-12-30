@@ -6,7 +6,7 @@ import { FormSection, TableCard } from "@/components/admin/ui";
 import { db } from "@/lib/db";
 import { isUuid } from "@/lib/access";
 import { myCourses, performance } from "@/lib/learning";
-import { date, dateTime, money, validity } from "@/lib/format";
+import { date, dateTime, label, money, validity } from "@/lib/format";
 import { requireStaff } from "@/lib/session";
 
 export default async function StudentProfilePage({ params }: { params: Promise<{ id: string }> }) {
@@ -80,7 +80,7 @@ export default async function StudentProfilePage({ params }: { params: Promise<{
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <Link href={`/admin/courses/${c.id}`} className="font-medium text-navy hover:text-teal-dark">{c.title}</Link>
-                    <p className="text-xs text-muted">{c.source} · {c.active ? "Active" : c.enrolment_status} · {c.expires_at ? `until ${date(c.expires_at)}` : validity(null)}</p>
+                    <p className="text-xs text-muted">{label(c.source)} · {c.active ? "Active" : label(c.enrolment_status)} · {c.expires_at ? `until ${date(c.expires_at)}` : validity(null)}</p>
                   </div>
                   <Status value={c.enrolment_status} />
                 </div>

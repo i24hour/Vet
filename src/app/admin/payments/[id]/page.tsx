@@ -25,13 +25,13 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
     <>
       <PageHeader title={o.receipt_no || "Payment"} description={`${o.full_name} · ${o.course_title}`} back={{ href: "/admin/payments", label: "Payments" }} />
       <div className="mb-5 flex flex-wrap gap-2">
-        <ActionButton action="admin.payment.reconcile" data={{ id }} className="btn btn-outline btn-sm">Re-check with gateway</ActionButton>
+        {o.gateway_order_id && <ActionButton action="admin.payment.reconcile" data={{ id }} className="btn btn-outline btn-sm">Re-check with gateway</ActionButton>}
         {o.receipt_no && <a href={`/api/receipts/${id}`} className="btn btn-quiet btn-sm">Download receipt</a>}
         <Link href={`/admin/students/${o.user_id}`} className="btn btn-quiet btn-sm">Student profile</Link>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <FormSection title="Details">
-          <dl className="grid gap-2 text-sm sm:grid-cols-2">
+          <dl className="grid gap-4 text-sm sm:grid-cols-2">
             <div><dt className="text-muted">Amount</dt><dd>{money(o.amount_paise)}</dd></div>
             <div><dt className="text-muted">List price</dt><dd>{money(o.list_price_paise)}</dd></div>
             <div><dt className="text-muted">Discount</dt><dd>{money(o.discount_paise)}{o.coupon_code ? ` · ${o.coupon_code}` : ""}</dd></div>
@@ -45,10 +45,10 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
             <div><dt className="text-muted">Paid</dt><dd>{dateTime(o.paid_at)}</dd></div>
             <div><dt className="text-muted">Created</dt><dd>{dateTime(o.created_at)}</dd></div>
             {o.failure_reason && <div className="sm:col-span-2"><dt className="text-muted">Failure</dt><dd>{o.failure_reason}</dd></div>}
-            <div><dt className="text-muted">Refund</dt><dd><Status value={o.refund_status === "none" ? o.status : o.refund_status} /> {o.refund_reason}</dd></div>
+            <div><dt className="text-muted">Refund</dt><dd>{o.refund_status === "none" ? "None" : <Status value={o.refund_status} />} {o.refund_reason}</dd></div>
           </dl>
         </FormSection>
-        {can(user.role, "refunds") && o.status === "successful" && (
+        {can(user.role, "refunds") && o.status === "successful" && o.gateway_payment_id && (
           <FormSection title="Refund">
             {o.refund_status === "requested" && (
               <ActionForm action="admin.payment.refundReject" submit="Reject refund" submitClass="btn btn-danger-quiet" confirm="Reject this refund request?">

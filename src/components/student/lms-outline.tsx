@@ -46,7 +46,7 @@ export function LmsOutline({
                     })}
                   </ul>
                 );
-                if (c.lessons.length === 1) return <div key={c.id}>{list}</div>;
+                if (c.lessons.length === 1 || c.title.toLowerCase() === c.lessons[0].title.toLowerCase()) return <div key={c.id}>{list}</div>;
                 return (
                   <details key={c.id} open className="mt-2">
                     <summary className="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-navy">

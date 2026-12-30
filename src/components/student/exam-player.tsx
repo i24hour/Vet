@@ -118,8 +118,8 @@ export function ExamPlayer({
   return (
     <div className="min-h-dvh bg-mist">
       <header className="sticky top-0 z-20 border-b border-line bg-navy text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="min-w-0">
             <p className="text-xs tracking-[0.16em] text-gold uppercase">Examination</p>
             <h1 className="font-serif text-lg text-white">{title}</h1>
           </div>

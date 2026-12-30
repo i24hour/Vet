@@ -64,13 +64,13 @@ export function Stat({ label: l, value, hint, icon: Icon, href }: { label: strin
     <>
       <div className="flex items-start justify-between gap-2">
         <p className="text-sm text-muted">{l}</p>
-        {Icon && <Icon className="size-4.5 text-teal" aria-hidden />}
+        {Icon && <Icon className="size-4.5 shrink-0 text-teal" aria-hidden />}
       </div>
       <p className="mt-2 font-serif text-3xl font-semibold text-navy">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </>
   );
-  return href ? <Link href={href} className="card block p-5 transition hover:border-teal/40 hover:shadow-lift">{body}</Link> : <div className="card p-5">{body}</div>;
+  return href ? <Link href={href} className="card block p-4 transition sm:p-5 hover:border-teal/40 hover:shadow-lift">{body}</Link> : <div className="card p-4 sm:p-5">{body}</div>;
 }
 
 export function PageHeader({ title, description, actions, back }: { title: string; description?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {

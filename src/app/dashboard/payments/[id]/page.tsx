@@ -32,7 +32,7 @@ export default async function PaymentDetailPage({ params }: { params: Promise<{ 
           <Status value={order.status} />
           {order.refund_status !== "none" && <Status value={order.refund_status} />}
         </div>
-        <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+        <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
           <div><dt className="text-muted">Amount</dt><dd className="font-medium text-navy">{money(order.amount_paise)}</dd></div>
           <div><dt className="text-muted">List price</dt><dd>{money(order.list_price_paise)}</dd></div>
           {order.discount_paise > 0 && <div><dt className="text-muted">Discount</dt><dd>{money(order.discount_paise)}{order.coupon_code ? ` · ${order.coupon_code}` : ""}</dd></div>}

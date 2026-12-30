@@ -46,7 +46,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </section>
       )}
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat label="Active courses" value={active.length} icon={BookOpen} href="/dashboard/courses" />
         <Stat label="Lessons completed" value={active.reduce((n, c) => n + c.completed_lessons, 0)} icon={CheckCircle2} href="/dashboard/courses" />
         <Stat label="Tests attempted" value={stats.attempts.length} icon={ClipboardList} href="/dashboard/tests" />
@@ -77,7 +77,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         )}
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="card p-5">
           <div className="mb-4 flex items-center justify-between"><h2 className="panel-title">Upcoming live classes</h2><Link href="/dashboard/live" className="link text-sm">All classes</Link></div>
           {live.length ? (
@@ -113,7 +113,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="card p-5">
           <div className="mb-4 flex items-center justify-between"><h2 className="panel-title">Recent results</h2><Link href="/dashboard/performance" className="link text-sm">Performance</Link></div>
           {stats.attempts.length ? (

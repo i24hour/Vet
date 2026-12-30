@@ -65,7 +65,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
     <>
       <PageHeader title="Overview" description="Live figures from the academy database." />
       {denied && <div className="mb-5"><Alert tone="warn">You do not have permission to open that page.</Alert></div>}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat label="Students" value={m.students} icon={Users} href="/admin/students" />
         <Stat label="Active enrolments" value={m.enrolments} icon={GraduationCap} href="/admin/students" />
         <Stat label="Revenue this month" value={money(m.revenueMonth)} hint={`Total ${money(m.revenueTotal)}`} icon={IndianRupee} href="/admin/payments" />
@@ -76,7 +76,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         <Stat label="Tests taken" value={m.tests} icon={ClipboardList} href="/admin/tests" />
       </div>
 
-      <div className="mt-7 grid gap-5 lg:grid-cols-2">
+      <div className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="panel">
           <h2 className="panel-title">Setup checklist</h2>
           <ul className="mt-4 space-y-3 text-sm">
