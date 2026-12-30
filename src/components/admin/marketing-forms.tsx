@@ -56,7 +56,7 @@ export function CouponForm({ courses, item }: { courses: CourseOpt[]; item?: { i
       <Field label="Code" name="code" required defaultValue={item?.code} />
       <Field label="Description" name="description" defaultValue={item?.description} />
       <Select label="Kind" name="kind" defaultValue={item?.kind ?? "percent"} options={[{ value: "percent", label: "Percent" }, { value: "flat", label: "Flat amount (₹)" }]} />
-      <Field label="Value" name="value" required defaultValue={display} hint="Percent 1–100, or rupees for a flat discount. Flat amounts are stored in paise." />
+      <Field label="Value" name="value" type="number" min={1} step="any" required defaultValue={display} hint="Percent (1–100), or rupees for a flat discount." />
       <Select label="Course" name="course_id" defaultValue={item?.course_id ?? ""} placeholder="Any course" options={courses.map((c) => ({ value: c.id, label: c.title }))} />
       <Field label="Max uses" name="max_uses" type="number" defaultValue={item?.max_uses ?? ""} hint="Leave blank for unlimited." />
       <div className="grid gap-4 sm:grid-cols-2">

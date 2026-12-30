@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId, useRef, useState, type ReactNode, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type InputHTMLAttributes, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Upload, X, CheckCircle2 } from "lucide-react";
 
@@ -54,9 +54,13 @@ interface FormProps {
   confirm?: string;
   onSuccess?: (r: any) => void;
   footer?: ReactNode;
+  /** Report how long the form was open, measured on the client so clock skew cannot matter. */
+  timed?: boolean;
 }
 
-export function ActionForm({ action, data, children, className = "space-y-5", submit = "Save", submitClass = "btn btn-primary", reset, done, confirm, onSuccess, footer }: FormProps) {
+export function ActionForm({ action, data, children, className = "space-y-5", submit = "Save", submitClass = "btn btn-primary", reset, done, confirm, onSuccess, footer, timed }: FormProps) {
+  const opened = useRef(0);
+  useEffect(() => { opened.current = Date.now(); }, []);
   const router = useRouter();
   const close = useContext(ModalCtx);
   const [busy, setBusy] = useState(false);
@@ -71,7 +75,7 @@ export function ActionForm({ action, data, children, className = "space-y-5", su
     const form = e.currentTarget;
     setBusy(true); setError(""); setFields({}); setOk("");
     try {
-      const r = await callAction(action, { ...collect(form), ...data });
+      const r = await callAction(action, { ...collect(form), ...data, ...(timed ? { elapsed: Date.now() - opened.current } : {}) });
       if (r.redirect) {
         if (action.startsWith("auth.")) window.location.assign(r.redirect);
         else { if (r.message) toast(r.message); setBusy(false); close?.(); router.push(r.redirect); router.refresh(); }

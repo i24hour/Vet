@@ -4,6 +4,7 @@ import { CourseCard } from "@/components/student/course-card";
 import { LiveJoin } from "@/components/student/live-join";
 import { VerifyBanner } from "@/components/student/verify-banner";
 import { Alert, Badge, Empty, PageHeader, Progress, Stat } from "@/components/ui";
+import { devMailbox, integrations } from "@/lib/config";
 import { availableTests } from "@/lib/exams";
 import { date, dateTime, label } from "@/lib/format";
 import { myAnnouncements, myCourses, myLiveClasses, performance } from "@/lib/learning";
@@ -28,7 +29,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <PageHeader title={`Welcome, ${user.full_name.split(" ")[0]}`} description="Your courses, classes, tests and progress in one place." />
 
       {verified === "1" && <Alert tone="success">Your email address is verified. Thank you.</Alert>}
-      {!user.email_verified_at && <VerifyBanner />}
+      {!user.email_verified_at && (integrations.email() || devMailbox()) && <VerifyBanner />}
 
       {!!announcements.length && (
         <section className="space-y-3">

@@ -49,7 +49,9 @@ export function ExamPlayer({
   }, [attemptId, payload, router]);
 
   useEffect(() => {
-    const t = setInterval(() => setLeft((n) => n - 1), 1000);
+    // Measure against a fixed deadline so throttled background tabs stay accurate.
+    const deadline = Date.now() + remainingSeconds * 1000;
+    const t = setInterval(() => setLeft(Math.ceil((deadline - Date.now()) / 1000)), 1000);
     return () => clearInterval(t);
   }, []);
 
@@ -75,7 +77,9 @@ export function ExamPlayer({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLTextAreaElement || (e.target instanceof HTMLInputElement && e.target.type !== "radio")) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") e.preventDefault();
       if (e.key === "ArrowRight") setIndex((i) => Math.min(questions.length - 1, i + 1));
       if (e.key === "ArrowLeft") setIndex((i) => Math.max(0, i - 1));
       if (e.key >= "1" && e.key <= "9" && q) {
@@ -119,13 +123,13 @@ export function ExamPlayer({
             <p className="text-xs tracking-[0.16em] text-gold uppercase">Examination</p>
             <h1 className="font-serif text-lg text-white">{title}</h1>
           </div>
-          <div className={`rounded-md px-3 py-1.5 font-mono text-lg ${left <= 60 ? "bg-red-700" : "bg-white/10"}`} aria-live="polite">
+          <div className={`rounded-md px-3 py-1.5 font-mono text-lg ${left <= 60 ? "bg-red-700" : "bg-white/10"}`} role="timer" aria-label="Time remaining">
             {clock(left)}
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[1fr_280px] sm:px-6">
+      <main id="main" className="mx-auto grid max-w-7xl items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_280px]">
         <section className="card p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
             <p>Question {index + 1} of {questions.length}</p>
@@ -154,7 +158,7 @@ export function ExamPlayer({
               <button type="button" className="btn btn-primary" disabled={index === questions.length - 1} onClick={() => setIndex((i) => i + 1)}>Next</button>
             </div>
           </div>
-          <p className="mt-4 text-xs text-muted">Keyboard: 1–4 select an option, arrows move, M marks for review, C clears.</p>
+          <p className="mt-4 hidden text-xs text-muted sm:block">Keyboard: 1–4 select an option, arrows move, M marks for review, C clears.</p>
         </section>
 
         <aside className="space-y-4">
@@ -165,7 +169,7 @@ export function ExamPlayer({
               {questions.map((item, i) => {
                 const answered = answers[item.id] != null;
                 const marked = review[item.id];
-                const tone = marked ? "bg-gold text-navy" : answered ? "bg-teal text-white" : "bg-mist text-slate";
+                const tone = marked ? "bg-gold text-navy" : answered ? "bg-teal text-white" : "border border-line bg-mist text-slate";
                 return (
                   <button key={item.id} type="button" onClick={() => setIndex(i)} className={`grid size-10 place-items-center rounded-md text-sm font-semibold ${tone} ${i === index ? "ring-2 ring-navy ring-offset-2" : ""}`}>
                     {i + 1}
@@ -176,7 +180,7 @@ export function ExamPlayer({
           </div>
           <button type="button" className="btn btn-primary w-full" disabled={busy} onClick={submit}>Submit test</button>
         </aside>
-      </div>
+      </main>
     </div>
   );
 }

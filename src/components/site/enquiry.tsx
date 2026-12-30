@@ -1,14 +1,13 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ActionForm, Field, Hidden, Modal, Select, TextArea } from "../form";
 
 export interface EnquiryDefaults { name?: string; email?: string; mobile?: string; college?: string; qualification?: string }
 type Props = { courses: { id: string; title: string }[]; courseId?: string; defaults?: EnquiryDefaults; contact?: boolean };
 
 export function EnquiryForm({ courses, courseId, defaults = {}, contact }: Props) {
-  const [started] = useState(() => Date.now());
   return (
-    <ActionForm action="enquiry.submit" data={{ started, ...(contact ? {} : { kind: "course" }) }} submit={contact ? "Send Message" : "Submit Enquiry"} submitClass="btn btn-primary w-full sm:w-auto" done>
+    <ActionForm action="enquiry.submit" timed data={contact ? {} : { kind: "course" }} submit={contact ? "Send Message" : "Submit Enquiry"} submitClass="btn btn-primary w-full sm:w-auto" done>
       <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Student name" name="name" required autoComplete="name" defaultValue={defaults.name} />

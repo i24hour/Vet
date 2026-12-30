@@ -1,7 +1,8 @@
 import { after } from "next/server";
 import { ZodError } from "zod";
 import { userFromToken, type SessionUser } from "./auth";
-import { env, isProduction } from "./config";
+import { env, integrations, isProduction } from "./config";
+import { runJobsIfDue } from "./jobs";
 import { AppError } from "./errors";
 import { logError } from "./monitor";
 import { flushOutbox } from "./notify";
@@ -49,6 +50,11 @@ export function assertSameOrigin(req: Request) {
 
 export function sendQueuedMail() {
   after(() => flushOutbox().catch((err) => logError("outbox", err)));
+  runBackgroundJobs();
+}
+
+export function runBackgroundJobs() {
+  if (!integrations.cron()) after(() => runJobsIfDue().catch((err) => logError("jobs", err)));
 }
 
 export async function errorResponse(err: unknown, source: string) {

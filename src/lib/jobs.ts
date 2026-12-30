@@ -58,3 +58,12 @@ export async function runJobs() {
   await db.query("delete from outbox where status in ('sent','skipped') and created_at < now() - interval '180 days'");
   return { reminders, tests: tests.length, reconciled, sent };
 }
+
+/** Fallback for hosts without a scheduler: runs at most once every 10 minutes, triggered by site activity. */
+export async function runJobsIfDue() {
+  const claimed = await db.one(
+    `insert into settings (key, value) values ('jobs_ran', 'true')
+     on conflict (key) do update set updated_at = now() where settings.updated_at < now() - interval '10 minutes' returning key`,
+  );
+  if (claimed) await runJobs();
+}

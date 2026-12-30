@@ -63,7 +63,7 @@ Create a utility template with two body variables, for example `Update from TOPI
 ## 4a. Deploy on Vercel
 1. Import the repository. Add all environment variables, including `APP_URL=https://YOUR-DOMAIN`.
 2. Deploy. `npm run build` applies database migrations automatically.
-3. Schedule `/api/cron` every 10–15 minutes with header `Authorization: Bearer <CRON_SECRET>`. Either set the GitHub variable `APP_URL` and secret `CRON_SECRET` to use `.github/workflows/ops.yml`, or add a Vercel cron.
+3. Schedule `/api/cron` every 10–15 minutes with header `Authorization: Bearer <CRON_SECRET>`. Either set the GitHub variable `APP_URL` and secret `CRON_SECRET` to use `.github/workflows/ops.yml`, or add a Vercel cron. Without `CRON_SECRET`, jobs run at most every 10 minutes when someone uses the site.
 
 ## 4b. Deploy on a VPS with Docker
 1. Install Docker, clone the repository and create `.env` with `DOMAIN`, `APP_URL=https://DOMAIN`, `POSTGRES_PASSWORD` and `CRON_SECRET`.

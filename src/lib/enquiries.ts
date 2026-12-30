@@ -22,12 +22,12 @@ export const enquirySchema = z.object({
   message: text(3000, 5, "Message"),
   contact_method: z.enum(["phone", "whatsapp", "email"]).default("phone"),
   website: optional(200), // honeypot
-  started: z.coerce.number().optional(),
+  elapsed: z.coerce.number().optional(),
 });
 
 export async function submitEnquiry(input: z.infer<typeof enquirySchema>, user: User | null, ip: string) {
   if (input.website) throw new AppError("We could not submit this form. Please try again.");
-  if (input.started && Date.now() - input.started < 1500 && !process.env.VITEST) throw new AppError("That was quick. Please review your details and submit again.");
+  if (input.elapsed !== undefined && input.elapsed < 1500 && !process.env.VITEST) throw new AppError("That was quick. Please review your details and submit again.");
   await rateLimit(`enq:ip:${ip}`, 8, 3600);
   await rateLimit(`enq:who:${input.mobile}`, 5, 3600);
   if ((input.message.match(/https?:\/\//g) ?? []).length > 3) throw new AppError("Please remove extra links from your message.", 400, { message: "Too many links" });

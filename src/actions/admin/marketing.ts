@@ -89,8 +89,9 @@ export const marketingActions: Record<string, Action> = {
     starts_at: optionalDate, expires_at: optionalDate, active: bool,
   }), async (i, { user, ip }) => {
     const value = i.kind === "percent" ? Math.round(Number(i.value)) : rupeesToPaise.parse(i.value);
-    if (i.kind === "percent" && (value < 1 || value > 100)) throw new AppError("Percent must be between 1 and 100.", 400, { value: "Enter 1–100" });
+    if (i.kind === "percent" && !(value >= 1 && value <= 100)) throw new AppError("Percent must be between 1 and 100.", 400, { value: "Enter 1–100" });
     if (i.kind === "flat" && value < 1) throw new AppError("Enter a discount amount.", 400, { value: "Amount is required" });
+    if (i.starts_at && i.expires_at && i.expires_at <= i.starts_at) throw new AppError("The expiry must be after the start.", 400, { expires_at: "Choose a later time" });
     if (i.id) {
       const row = await db.one(
         `update coupons set code=$2, description=$3, kind=$4, value=$5, course_id=$6, max_uses=$7, starts_at=$8, expires_at=$9, active=$10 where id=$1 returning id`,

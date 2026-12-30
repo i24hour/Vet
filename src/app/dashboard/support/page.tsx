@@ -15,7 +15,7 @@ export default async function SupportPage() {
       <section className="panel">
         <h2 className="panel-title">New request</h2>
         <div className="mt-5">
-          <ActionForm action="enquiry.submit" data={{ started: Date.now() }} submit="Send request" reset>
+          <ActionForm action="enquiry.submit" submit="Send request" reset>
             <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Select label="Type" name="kind" required defaultValue="technical" options={[

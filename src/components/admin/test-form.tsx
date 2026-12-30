@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { ActionForm, Checkbox, Field, Hidden, Select, TextArea } from "@/components/form";
 import { MarkingPresets } from "./question-form";
 import { FormSection } from "./ui";
@@ -16,6 +17,8 @@ export function TestForm({
     max_attempts: number; review_mode: string; available_from: string; available_until: string;
   };
 }) {
+  const [courseId, setCourseId] = useState(test?.course_id ?? "");
+  const courseLessons = lessons.filter((l) => l.course_id === courseId);
   return (
     <ActionForm action="admin.test.save" className="space-y-5" submit={test ? "Save test" : "Create test"}>
       <div id="test-form">
@@ -24,8 +27,8 @@ export function TestForm({
           <Field label="Title" name="title" required defaultValue={test?.title} />
           <TextArea label="Description" name="description" defaultValue={test?.description} rows={3} />
           <div className="grid gap-4 sm:grid-cols-2">
-            <Select label="Course" name="course_id" defaultValue={test?.course_id ?? ""} placeholder={allowAcademyWide ? "Academy-wide (no course)" : "Choose a course"} options={courses.map((c) => ({ value: c.id, label: c.title }))} required={!allowAcademyWide} />
-            <Select label="Linked lesson" name="lesson_id" defaultValue={test?.lesson_id ?? ""} placeholder="None" options={lessons.map((l) => ({ value: l.id, label: l.title }))} />
+            <Select label="Course" name="course_id" value={courseId} onChange={(e) => setCourseId(e.target.value)} placeholder={allowAcademyWide ? "Academy-wide (no course)" : "Choose a course"} options={courses.map((c) => ({ value: c.id, label: c.title }))} required={!allowAcademyWide} />
+            <Select key={courseId} label="Linked lesson" name="lesson_id" defaultValue={courseId === test?.course_id ? test?.lesson_id ?? "" : ""} placeholder={courseId ? "None" : "Choose a course first"} options={courseLessons.map((l) => ({ value: l.id, label: l.title }))} />
             <Select label="Kind" name="kind" defaultValue={test?.kind ?? "topic"} options={[
               { value: "topic", label: "Topic-wise" }, { value: "subject", label: "Subject-wise" }, { value: "mock", label: "Full-length Mock" },
               { value: "previous_year", label: "Previous-year Practice" }, { value: "quiz", label: "Lesson Quiz" },

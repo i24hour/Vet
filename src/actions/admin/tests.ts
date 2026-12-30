@@ -43,6 +43,7 @@ const optionsSchema = z.array(text(500, 1, "Option")).min(4, "Add at least 4 opt
 export const testAdminActions: Record<string, Action> = {
   "admin.test.save": action("content", testSchema, async (i, { user, ip }) => {
     await assertTestCourse(user, i.course_id);
+    if (i.available_from && i.available_until && i.available_until <= i.available_from) throw new AppError("The closing time must be after the opening time.", 400, { available_until: "Choose a later time" });
     if (i.lesson_id) {
       const lesson = await db.one<{ course_id: string }>(
         `select m.course_id from lessons l join chapters ch on ch.id = l.chapter_id join modules m on m.id = ch.module_id where l.id = $1`,
